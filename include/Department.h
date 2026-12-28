@@ -1,7 +1,7 @@
-// 152120251073 YUSUF BAYRAM
-
+// Yusuf Bayram
 #ifndef DEPARTMENT_H
 #define DEPARTMENT_H
+
 #include <string>
 #include <vector>
 using namespace std;
@@ -18,13 +18,15 @@ class Department
 
 public:
     Department(string name);
+    ~Department();
+    void addUser(User *u);
+    void addCourse(Course *c);
     User *login(string user, string pass);
     Course *findCourse(int courseID);
     void enroll(Student *s, int courseID);
     int totalCredits(int studentID);
     void listCourses();
     void printStudentCourses(int studentID);
-    ~Department();
 };
 
 #endif

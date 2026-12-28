@@ -1,23 +1,24 @@
-// 152120251073 YUSUF BAYRAM
-
+// Yusuf Bayram
 #ifndef STUDENT_H
 #define STUDENT_H
+
 #include <string>
 #include "User.h"
-#include "Department.h"
 using namespace std;
+
+class Department;
 
 class Student : public User
 {
     int maxCredits;
 
 public:
-    Student();
+    Student(int userID, string name, string username, string password, int maxCredits = 30);
     string getRole();
+    int getMaxCredits();
     void showMenu(Department &dept);
     void printProperties();
-    int getMaxCredits();
-    ~Student();
+    ~Student() = default;
 };
 
 #endif

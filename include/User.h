@@ -1,10 +1,11 @@
-// 152120251073 YUSUF BAYRAM
-
+// YUSUF BAYRAM
 #ifndef USER_H
 #define USER_H
+
 #include <string>
-#include "Department.h"
 using namespace std;
+
+class Department;
 
 class User
 {
@@ -14,8 +15,9 @@ class User
     string password;
 
 public:
-    User();
+    User(int userID, string name, string username, string password);
     int getID();
+    string getName();
     bool checkAccount(string user, string pass);
     virtual string getRole() = 0;
     virtual void showMenu(Department &dept) = 0;
