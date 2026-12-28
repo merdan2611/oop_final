@@ -3,17 +3,17 @@
 #define ASSESSMENT_H
 #include <string>
 using namespace std;
-class Assesment{
+class Assessment{
     private:
         string name;
         double weight;
     public:
-        Assesment(string,double);
-        virtual ~Assesment(){};
-        double getWeight();
+        Assessment(string,double);
+        virtual ~Assessment(){};
+        double getWeight() const ;
         virtual double getMaxScore() const = 0;
         void validateScore(double);
         virtual double contribution(double) const =0;
-        bool isPassing(double);
+        virtual bool isPassing(double);
 };
 #endif

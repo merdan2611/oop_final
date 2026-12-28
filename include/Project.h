@@ -4,12 +4,12 @@
 #include <string>
 #include "include/Assessment.h"
 using namespace std;
-class Project : public Assesment{
+class Project : public Assessment{
     private:
         double bonusLimit;
    public:
         Project(string,double,double);
-        double getMaxScore();
+        double getMaxScore() const;
         double contribution(double);    
 };
 #endif
