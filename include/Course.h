@@ -23,6 +23,8 @@ class Course: public Assessment{
         vector<Enrollment*> enrollments;
         GradingPolicy* policy;
     public:
+        Course(int courseId, const string& name, int credits, int capacity, Instructor* instructor)
+            : courseId(courseId), name(name), credits(credits), capacity(capacity), status(CourseStatus::Open), instructor(instructor), policy(nullptr) {}
         int getId() const;
         void addAssessment(Assessment* a);
         void setPolicy (GradingPolicy* p);
