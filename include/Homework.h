@@ -6,13 +6,13 @@
 using namespace std ; 
 
 
-class Homework: public Assesment{
+class Homework: public Assessment{
     private:
         double maxScore;
     public:
     Homework(string ,double ,double);
     virtual ~Homework(){};
-    double getMaxScore();
+    double getMaxScore()const;
     double contribution(double);
 };
 #endif

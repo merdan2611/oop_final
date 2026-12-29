@@ -3,19 +3,19 @@
 #include <string>
 using namespace std;
 
-Assesment::Assesment(string name , double weight) : name(name){
+Assessment::Assessment(string name , double weight) : name(name){
     if(weight < 0 ){
         throw "Weight cannot be less than 0";
     }else {
         this->weight = weight;
     }
 };
-double Assesment::getWeight(){return weight;};
-void Assesment::validateScore(double score){
+double Assessment::getWeight()const{return weight;};
+void Assessment::validateScore(double score){
 if((score<0 || score>this->getMaxScore() ) ){
     throw "Score invalid";
 }
 }
-bool Assesment::isPassing(double score){
+bool Assessment::isPassing(double score){
     return true;
 }
