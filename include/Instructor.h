@@ -1,3 +1,6 @@
+// Yazar: Esra Doğan
+// Tarih: 29.12.2026
+
 #ifndef INSTRUCTOR_H
 #define INSTRUCTOR_H
 
