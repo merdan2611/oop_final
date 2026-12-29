@@ -48,12 +48,15 @@ void Instructor::showMenu(Department& dept){
 
             int count = 0;
             for (Course* c : dept.getCourses()) {
-                if (c->getInstructor() != this) continue;
-
-                c->printProperties();
-                count++;
+                if (c->getInstructor() == this) {
+                    c->printProperties(); 
+                    count++;
+                }
             }
-            break;
+            if (count == 0) {
+                cout << "Henuz size atanmis bir ders yok." << endl;
+            }
+        break;
         }
         
             
