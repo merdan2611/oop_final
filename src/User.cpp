@@ -1,4 +1,4 @@
-// Yusuf Bayram
+// Yusuf Bayram 28.12.2026
 #include "User.h"
 using namespace std;
 
@@ -13,6 +13,11 @@ int User::getID()
 string User::getName()
 {
     return name;
+}
+
+string User::getUsername()
+{
+    return username;
 }
 
 bool User::checkAccount(string user, string pass)

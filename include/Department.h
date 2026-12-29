@@ -1,4 +1,4 @@
-// Yusuf Bayram
+// Yusuf Bayram 28.12.2026
 #ifndef DEPARTMENT_H
 #define DEPARTMENT_H
 
@@ -23,6 +23,7 @@ public:
     void addCourse(Course *c);
     User *login(string user, string pass);
     Course *findCourse(int courseID);
+    const vector<Course *> &getCourses();
     void enroll(Student *s, int courseID);
     int totalCredits(int studentID);
     void listCourses();

@@ -1,8 +1,8 @@
-//152120241085 Anilmertsanli
+//152120241085 Anilmertsanli 28.12.2026
 #include "LetterGrading.h"
-string LetterGrading::letterFor(double avarage , bool passed){
+string LetterGrading::letterFor(double avarage , bool passed) const{
     if(!passed) {return "FF";}else{
-        if(avarage<=100 && avarage>=90){
+        if(avarage>=90){
             return "AA";
         }else if(avarage<90 && avarage>=85){
             return "BA";
@@ -18,7 +18,7 @@ return "DC";
 return "DD";
         }else if(avarage<60 && avarage>=50){
 return "FD";
-        }else if (avarage<50){
+        }else{
             return"FF";
         }
     }

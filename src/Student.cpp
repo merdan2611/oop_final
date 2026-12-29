@@ -1,4 +1,4 @@
-// Yusuf Bayram
+// Yusuf Bayram 28.12.2026
 #include "Student.h"
 #include "Department.h"
 #include "Course.h"
@@ -90,6 +90,10 @@ void Student::showMenu(Department &dept)
             else if (choice == 4)
             {
                 dept.printStudentCourses(getID());
+            }
+            else if (choice != 5)
+            {
+                cout << "Gecersiz secim!\n";
             }
         }
         catch (const exception &e)

@@ -1,4 +1,4 @@
-// Yusuf Bayram
+// Yusuf Bayram 28.12.2026
 #include "Department.h"
 #include "User.h"
 #include "Student.h"
@@ -60,6 +60,11 @@ Course *Department::findCourse(int courseID)
     throw runtime_error("Ders bulunamadi!");
 }
 
+const vector<Course *> &Department::getCourses()
+{
+    return courses;
+}
+
 void Department::enroll(Student *s, int courseID)
 {
     Course *c = findCourse(courseID);
@@ -91,6 +96,9 @@ void Department::printStudentCourses(int studentID)
     for (size_t i = 0; i < courses.size(); i++)
     {
         if (courses[i]->hasStudent(studentID))
+        {
             courses[i]->printProperties();
+            courses[i]->printStudentGrades(studentID);
+        }
     }
 }

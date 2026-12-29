@@ -12,8 +12,32 @@
 #include "PassFailGrading.h"
 #include <iostream>
 #include <string>
+#include <limits>
+#include <stdexcept>
 
 using namespace std;
+
+// Sayı okur. Harf girilirse cin'i temizler ve hata fırlatır; hatayı menü yakalar.
+template <typename T>
+void readNumber(T& value){
+    if(!(cin>>value)){
+        if(!cin.eof()){
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        }
+        throw runtime_error("Gecersiz giris!");
+    }
+}
+
+// Ders değerlendirmeyi reddederse nesneyi siler ve hatayı menüye iletir.
+static void addToCourse(Course* c, Assessment* a){
+    try{
+        c->addAssessment(a);
+    }catch(...){
+        delete a;
+        throw;
+    }
+}
 
 
 Instructor::Instructor(int userID, string name,string username, string password,string title)
@@ -28,7 +52,10 @@ string Instructor::getTitle()const{
 }
 
 void Instructor::showMenu(Department& dept){
-    int choice;
+    int choice = 0;
+    // Politikalar dersler arasında ortak kullanılır, bu yüzden tek birer nesne yeterlidir.
+    static LetterGrading letterGrading;
+    static PassFailGrading passFailGrading;
     
     do{
     cout<<"Ogretim Elemani Menusu"<<endl;
@@ -41,8 +68,16 @@ void Instructor::showMenu(Department& dept){
     cout<<"7. Not listesini göster"<<endl;
     cout<<"8. Oturumu kapat"<<endl;
     cout<<"Seciminiz: ";
-    cin>>choice;
+    if(!(cin>>choice)){
+        if(cin.eof()) break;
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout<<"Gecersiz secim!\n";
+        choice = 0;
+        continue;
+    }
 
+    try{
     switch(choice){
         case 1: {
 
@@ -67,7 +102,7 @@ void Instructor::showMenu(Department& dept){
             double weight;
 
             cout<<"Ders ID: ";
-            cin>>courseID;
+            readNumber(courseID);
             Course* c = dept.findCourse(courseID);
 
             if(!c){
@@ -81,44 +116,44 @@ void Instructor::showMenu(Department& dept){
             }
 
             cout<<"Tip (1: Sinav, 2: Odev, 3: Proje): ";
-            cin>>type;
+            readNumber(type);
             if(type < 1 || type > 3){
                 cout<<"Gecersiz tip!"<<endl;
                 break;
             }
 
             cout<<"Ad: ";
-            cin>>name;
+            getline(cin >> ws, name);
             cout<<"Agirlik: ";
-            cin>>weight;
+            readNumber(weight);
 
             if(type == 1){
                 double minScore;
                 cout<<"Gecme notu: ";
-                cin>>minScore;
-                c->addAssessment(new Exam(name, weight, minScore));
+                readNumber(minScore);
+                addToCourse(c, new Exam(name, weight, minScore));
                 break;
             }
 
             if(type == 2){
                 double maxScore;
                 cout<<"Max not: ";
-                cin>>maxScore;
-                c->addAssessment(new Homework(name, weight, maxScore));
+                readNumber(maxScore);
+                addToCourse(c, new Homework(name, weight, maxScore));
                 break;
             }
 
             double bonusLimit;
             cout<<"Bonus limiti: ";
-            cin>>bonusLimit;
-            c->addAssessment(new Project(name, weight, bonusLimit));
+            readNumber(bonusLimit);
+            addToCourse(c, new Project(name, weight, bonusLimit));
             break;
         }
 
         case 3: {
             int courseID, policyType;
             cout<<"Ders ID: ";
-            cin>>courseID;
+            readNumber(courseID);
             Course* c = dept.findCourse(courseID);
             if(!c){
                 cout<<"Ders bulunamadi!"<<endl;
@@ -131,13 +166,13 @@ void Instructor::showMenu(Department& dept){
             }
 
             cout<<"1: Harf Notu, 2: Gecti/Kaldi: ";
-            cin>>policyType;
+            readNumber(policyType);
 
             if(policyType == 1){
-                c->setPolicy(new LetterGrading());
+                c->setPolicy(&letterGrading);
                 cout<<"Politika Harf Notu olarak degistirildi."<<endl;
             }else if(policyType == 2){
-                c->setPolicy(new PassFailGrading());
+                c->setPolicy(&passFailGrading);
                 cout<<"Politika Gecti/Kaldi olarak degistirildi."<<endl;
             }else{
                 cout<<"Gecersiz secim!"<<endl;
@@ -148,7 +183,7 @@ void Instructor::showMenu(Department& dept){
         case 4:{
             int courseID;
             cout<<"Ders ID: ";
-            cin>>courseID;
+            readNumber(courseID);
             Course* c = dept.findCourse(courseID);
             if(c){
                 if(c->getInstructor() != this){
@@ -167,7 +202,7 @@ void Instructor::showMenu(Department& dept){
             double score;
 
             cout << "Ders ID: ";
-            cin >> courseID;
+            readNumber(courseID);
             Course* c = dept.findCourse(courseID);
             if(!c){
                 cout<<"Ders bulunamadi\n";
@@ -180,11 +215,11 @@ void Instructor::showMenu(Department& dept){
             }
 
             cout<<"Ogrenci ID: ";
-            cin>>studentID;
-            cout<<"Degerlendirme indexi: ";
-            cin>>assessmentIndex;
+            readNumber(studentID);
+            cout<<"Degerlendirme indexi (0'dan baslar): ";
+            readNumber(assessmentIndex);
             cout<<"Not: ";
-            cin>>score;
+            readNumber(score);
 
             c->enterScore(studentID, assessmentIndex, score);
             break;
@@ -193,7 +228,7 @@ void Instructor::showMenu(Department& dept){
             int courseID;
     
             cout<<"Ders ID: ";
-            cin>>courseID;
+            readNumber(courseID);
             Course* c = dept.findCourse(courseID);
             if(!c){
                 cout<<"Ders bulunamadi\n";
@@ -211,7 +246,7 @@ void Instructor::showMenu(Department& dept){
             int courseID;
     
             cout<<"Ders ID: ";
-            cin>>courseID;
+            readNumber(courseID);
             Course* c = dept.findCourse(courseID);
             if(!c){
                 cout<<"Ders bulunamadi\n";
@@ -232,6 +267,9 @@ void Instructor::showMenu(Department& dept){
             cout<<"Gecersiz secim!\n";
             break;
         }
+    }catch(const exception& e){
+        cout<<"Hata: "<<e.what()<<endl;
+    }
     }while(choice != 8);
 }
 

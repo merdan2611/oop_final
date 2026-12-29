@@ -1,8 +1,8 @@
-//152120241085 Anilmertsanli
+//152120241085 Anilmertsanli 28.12.2026
 #ifndef HOMEWORK_H
 #define HOMEWORK_H
 #include <string>
-#include "include/Assessment.h"
+#include "Assessment.h"
 using namespace std ; 
 
 
@@ -13,6 +13,6 @@ class Homework: public Assessment{
     Homework(string ,double ,double);
     virtual ~Homework(){};
     double getMaxScore()const;
-    double contribution(double);
+    double contribution(double) const;
 };
 #endif

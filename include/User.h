@@ -1,4 +1,4 @@
-// YUSUF BAYRAM
+// YUSUF BAYRAM 28.12.2026
 #ifndef USER_H
 #define USER_H
 
@@ -18,6 +18,7 @@ public:
     User(int userID, string name, string username, string password);
     int getID();
     string getName();
+    string getUsername();
     bool checkAccount(string user, string pass);
     virtual string getRole() = 0;
     virtual void showMenu(Department &dept) = 0;

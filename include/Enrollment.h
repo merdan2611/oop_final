@@ -3,23 +3,28 @@
 #define ENROLLMENT_H
 #include <string>
 #include <vector>
+#include "Assessment.h"
+using namespace std;
+
+class Student;
+
+// Bir öğrencinin bir derse kaydı: notları, ortalaması ve harf notu.
 class Enrollment{
     private:
         Student* student;
-        vector<double> scores;
+        vector<double> scores; // sırası dersin değerlendirmeleriyle aynıdır
         double average;
         string letterGrade;
     public:
-        Enrollment(Student* student, double score): student(student), scores(1, score), average(score) {}
+        Enrollment(Student* student): student(student), average(0) {}
         Student* getStudent() const { return student; }
+        int getStudentId() const;
         const vector<double>& getScores() const { return scores; }
         double getAverage() const { return average; }
-        void setLetterGrade(const string& grade) { letterGrade = grade; }
         const string& getLetterGrade() const { return letterGrade; }
-        void setScore(int index, double score) {
-
-        }void calculateAverage(const vector<double>& assessments) {
-            
-        }
+        void resetScores(int count);
+        void setScore(int index, double score);
+        double calculateAverage(const vector<Assessment*>& assessments);
+        void setLetterGrade(const string& grade);
 };
 #endif

@@ -6,14 +6,20 @@
 #include "Enrollment.h"
 
 #include <string>
+#include <vector>
 using namespace std;
+
+class Student;
+class Instructor;
+class GradingPolicy;
 
 enum class CourseStatus {Open, Grading, Finalized};
 
-class Course: public Assessment{
+// Dönem içinde açılan bir ders. Kapasite, ağırlık ve durum kurallarını bu class korur.
+class Course{
     private: 
         double totalWeight() const;
-        const int courseId;
+        const int courseID;
         string name;
         int credits;
         int capacity;
@@ -21,19 +27,25 @@ class Course: public Assessment{
         Instructor* instructor;
         vector<Assessment*> assessments;
         vector<Enrollment*> enrollments;
-        GradingPolicy* policy;
+        GradingPolicy* policy; // birden çok ders aynı politikayı kullanabilir, Course silmez
     public:
-        Course(int courseId, const string& name, int credits, int capacity, Instructor* instructor)
-            : courseId(courseId), name(name), credits(credits), capacity(capacity), status(CourseStatus::Open), instructor(instructor), policy(nullptr) {}
-        int getId() const;
+        Course(int courseID, const string& name, int credits, int capacity, Instructor* instructor)
+            : courseID(courseID), name(name), credits(credits), capacity(capacity), status(CourseStatus::Open), instructor(instructor), policy(nullptr) {}
+        ~Course();
+        Course(const Course&) = delete; // kopyası aynı pointer'ları iki kez silerdi
+        int getID() const;
+        int getCredits() const;
+        Instructor* getInstructor() const;
+        bool hasStudent(int studentID) const;
         void addAssessment(Assessment* a);
         void setPolicy (GradingPolicy* p);
         void enroll(Student* s);
-        void drop(studentID);
+        void drop(int studentID);
         void startGrading();
-        void enterScore(studentID, index, score);
+        void enterScore(int studentID, int index, double score);
         void finalizeGrades();
         void printGradeList();
+        void printStudentGrades(int studentID);
         void printProperties();
         
 };
